@@ -1,29 +1,36 @@
 # U12 Post 1 - Integracion de Patrones
 
 ## Arquitectura
-- Paquetes feature-first con capas dominio, aplicacion, infraestructura y adaptadores.
+Estructura feature-first con capas: dominio, aplicacion, infraestructura y
+adaptadores (facade, rest, procesadores).
 
-## Patrones integrados
-- Strategy: ProcesadorPedido + implementaciones.
-- Factory: ProcesadorPedidoFactory selecciona la estrategia.
-- Observer: PedidoProcesadoEvent + listeners de notificacion.
-- Facade: FachadaPedidos expone operaciones al controlador.
+## Patrones integrados (y por que)
+- Strategy: `ProcesadorPedido` encapsula el algoritmo de calculo por tipo.
+- Factory: `ProcesadorPedidoFactory` selecciona la estrategia en tiempo de ejecucion.
+- Observer: `PedidoProcesadoEvent` desacopla notificaciones por canal.
+- Facade: `FachadaPedidos` simplifica el acceso desde el controlador REST.
 
 ## Metricas (SonarQube)
 | Metrica | Antes | Despues |
 |--------|-------|---------|
-| Cyclomatic Complexity | X | X |
-| Cognitive Complexity | X | X |
-| Cobertura | X% | X% |
+| Bugs (Reliability) | 2 | 0 |
+| Code Smells (Maintainability) | 4 | 1 |
+| Cobertura | 0.0% | 0.0% |
+| Cyclomatic Complexity (servicio principal) | 4 | 1 |
+| Cognitive Complexity (servicio principal) | 6 | 0 |
 
 ## Capturas
-![Dashboard](img/sonar-dashboard.png)
-![Quality Gate](img/sonar-quality-gate.png)
-![Cobertura](img/sonar-cobertura.png)
+![Dashboard inicial](img/dashboardInicial.png)
+![Dashboard final](img/dashboarFinal.png)
+![Prueba ArchUnit](img/test.png)
 
 ## Pruebas
-- 4 pruebas unitarias (una por patron).
-- 1 prueba de integracion con @SpringBootTest.
+- Unitarias: `ProcesadorPedidoEstandarTest`, `ProcesadorPedidoFactoryTest`,
+  `NotificacionLogTest`, `FachadaPedidosTest`.
+- Integracion: `PedidoEventosIntegrationTest` con `@SpringBootTest`.
+- Arquitectura: `ArquitecturaTest` (ArchUnit).
 
-## Notas
-- Las capturas se guardan en la carpeta img/.
+## Ejecucion
+1. Ejecutar pruebas: `mvn test`.
+2. Ejecutar ArchUnit: `mvn test -Dtest=ArquitecturaTest`.
+3. Levantar app: `mvn spring-boot:run`.
